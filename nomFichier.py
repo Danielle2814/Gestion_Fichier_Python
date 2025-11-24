@@ -33,9 +33,13 @@ def   ajouter_fichier(nom_fichier):
         print("Le texte a ete ajouter avec succes.")
 
 def supprimer_contenu(nom_fichier):
-    with open(nom_fichier, "w") as fichier:
-        fichier.write("")
-        print("Le contenu de votre fichier a ete supprime avec succes.")
+    confirm = input("Etes -vous sur de vouloir supprimer le contenu du fichier? (oui/non): ")
+    if confirm.lower() != "oui":
+        print("Suppression annulee.")
+    else:
+        with open(nom_fichier, "w") as fichier:
+            fichier.write("")
+            print("Le contenu de votre fichier a ete supprime avec succes.")
 
 def main():
     nom_fichier = input("\nEntrer le nom de votre fichier avec  son extension (ex: fichier.txt): ")
